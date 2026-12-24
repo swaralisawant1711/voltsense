@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoltSense | Smart Energy Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">ϟ</span><div><strong>VoltSense</strong><small>SMART ENERGY MONITOR</small></div></div>
+    <span class="status"><i></i> Demo mode</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ENERGY INTELLIGENCE FOR EVERY HOME</p>
+        <h1>Understand your energy.<br><span>Control your costs.</span></h1>
+        <p class="intro">Add your appliances to estimate electricity consumption, forecast your monthly bill and discover simple ways to save energy.</p>
+      </div>
+      <div class="hero-mark">ϟ</div>
+    </section>
+
+    <section class="notice"><strong>Demo prototype:</strong> Results are estimates based on the appliance details you enter. This version does not connect to a real electricity meter or utility account.</section>
+
+    <section class="grid">
+      <article class="panel input-panel">
+        <div class="section-heading"><div><p class="eyebrow">STEP 01</p><h2>Add appliances</h2></div><span class="round-icon">＋</span></div>
+        <form id="applianceForm">
+          <label for="applianceName">Appliance name</label>
+          <input id="applianceName" type="text" placeholder="e.g. Ceiling fan" required maxlength="35">
+          <div class="two-col">
+            <div><label for="wattage">Rated power (W)</label><input id="wattage" type="number" min="1" max="20000" placeholder="75" required></div>
+            <div><label for="hours">Hours per day</label><input id="hours" type="number" min="0.1" max="24" step="0.1" placeholder="8" required></div>
+          </div>
+          <label for="quantity">Quantity</label>
+          <input id="quantity" type="number" min="1" max="100" value="1" required>
+          <button class="primary-btn" type="submit">＋ Add appliance</button>
+        </form>
+        <div class="divider"></div>
+        <h3>Your appliance list <span id="itemCount" class="count">0 items</span></h3>
+        <div id="applianceList" class="appliance-list"><p class="empty">No appliances added yet. Add one above to get started.</p></div>
+      </article>
+
+      <article class="panel summary-panel">
+        <div class="section-heading"><div><p class="eyebrow">STEP 02</p><h2>Your energy overview</h2></div><span class="round-icon">⌁</span></div>
+        <div class="metric-grid">
+          <div class="metric"><span>Daily consumption</span><strong id="dailyUnits">0.00 <small>kWh</small></strong><em>Estimated per day</em></div>
+          <div class="metric"><span>Monthly consumption</span><strong id="monthlyUnits">0.00 <small>kWh</small></strong><em>30-day estimate</em></div>
+          <div class="metric highlight"><span>Estimated monthly bill</span><strong id="monthlyBill">₹0</strong><em>Based on your tariff</em></div>
+          <div class="metric"><span>Daily cost</span><strong id="dailyCost">₹0</strong><em>Estimated per day</em></div>
+        </div>
+        <div class="tariff-box">
+          <div><label for="tariff">Electricity tariff</label><p>Enter your approximate rate per unit (kWh).</p></div>
+          <div class="tariff-input"><span>₹</span><input id="tariff" type="number" min="0" step="0.01" value="8"></div>
+        </div>
+        <div class="chart-wrap"><div class="chart-title"><h3>Daily usage by appliance</h3><span>kWh / day</span></div><canvas id="usageChart"></canvas><p id="chartEmpty" class="empty">Your appliance chart will appear here.</p></div>
+      </article>
+    </section>
+
+    <section class="panel insights-panel">
+      <div class="section-heading"><div><p class="eyebrow">STEP 03</p><h2>Energy-saving insights</h2></div><span class="round-icon">✧</span></div>
+      <div id="insights" class="insights"><div class="insight"><b>Start by adding appliances</b><p>VoltSense will identify high energy users and provide basic saving suggestions.</p></div></div>
+    </section>
+
+    <footer><span>VoltSense · Student hackathon prototype</span><button id="resetBtn" class="text-btn">Reset demo</button></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
